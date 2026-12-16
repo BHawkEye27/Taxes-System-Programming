@@ -1,0 +1,232 @@
+#include<iostream>
+#include<math.h>
+#include<stdlib.h>
+#include<string.h>
+#include<stdio.h>
+#include<ctype.h>
+#include<conio.h>
+using namespace std;
+
+void guide();
+void Income_tax();
+void display (int&,int&,int&,int&);
+void menu ();
+
+int main()
+{
+	char name[50];
+	char answer;
+	char ans;
+	char anwr;
+	float income,sf,wf,cr,un,dc,ef,md,ed,pr,le;
+	float total_deduct = 0;
+	float tax =0;
+	int tax_income =0;
+	int zakat ;
+	int total_rate ;
+	int total_tax  = 0;
+	int n;
+	int people = 0;	
+	int payer = 0;
+	int r,c;
+	
+	mainhome:
+	menu();
+	system("cls");
+	
+	cout<<"Enter how many taxpayer : "<<endl;
+	cin>>n;
+	
+	guide ();
+
+	for (int r = 0; r < n; r++)	
+	{
+		
+		for (int c = 0; c < n; c++)
+		{
+			cout<<"Enter your name : "<<endl;
+			cin>>name;
+			cout<<"Please enter your yearly income : RM ";
+			cin>>income;
+			cout<<"Enter amount of money for self : RM ";
+			cin>>sf;
+			cout<<"Enter amount of money for wife : RM ";
+			cin>>wf;
+			cout<<"Enter amount of money for children under 18 : RM ";
+			cin>>cr;
+			cout<<"Enter amount of money for children in university under 21 : RM ";
+			cin>>un;
+			cout<<"Enter amount of money for each disable children : RM ";
+			cin>>dc;
+			cout<<"Enter amount of money for EPF : RM ";
+			cin>>ef;
+			cout<<"Enter amount of money for insurance premium medical : RM ";
+			cin>>md;
+			cout<<"Enter amount of money for insurance premium education : RM ";
+			cin>>ed;
+			cout<<"Enter amount of money for medical expenses parents : RM ";
+			cin>>pr;
+			cout<<"Enter amount of money for lifestyle expenses : RM ";
+			cin>>le;
+			
+			//Calculation for Total Deduction and Tax Income
+			total_deduct = sf + wf + cr + un + dc + ef + md + ef + pr + le;
+			tax_income = income  - total_deduct;
+			cout<<"\nThe amount of total deduction is : RM "<<total_deduct<<endl;
+			cout<<"The taxable income is : RM "<<tax_income <<endl;	
+			
+			
+			// Number of people that paid tax
+			cout<<"Can you afford to pay for tax ? (Y/N)"<<endl; 
+			cin>>ans;
+			ans = toupper(ans); // Capital Letter
+			int paid_tax = 0;
+			switch (ans)
+			{
+				case 'Y' :cout<<"YES";
+						paid_tax++;
+						break;
+				case 'N' :cout<<"NO";
+						break;		
+				default :cout<<"YOU CANNOT PAID FOR TAX"<<endl;
+			}
+			
+			cout<<"\nThe number of people that paid tax is : "<<paid_tax<<endl;
+			
+			// number of people paid zakat
+			cout<<"\nCan you afford to pay for zakat ? (Y/N)"<<endl;
+			cin>>answer;
+			answer = toupper(answer); // Capital Letter
+			int count = 0;
+			switch (answer)
+			{
+				case 'Y' :cout<<"YES";
+						count++;
+						break;
+				case 'N' :cout<<"NO";
+						break;		
+				default :cout<<"YOU DID NOT PAID FOR ZAKAT";
+			}
+			
+			cout<<"\nThe number of people that paid zakat is : "<<count<<endl;
+
+		
+			Income_tax();
+	
+			// Calculation to find out rate for tax rate
+			{
+				if (tax_income < 2500)
+					total_rate = 0.00;		
+				else 
+					if (tax_income > 2500 && tax_income < 5000)
+						total_rate = 0.01 * tax_income;
+					else
+						 if (tax_income > 5000 && tax_income < 10000)
+							total_rate = 25 + (0.03 * tax_income );
+						else
+							 if (tax_income > 10000 && tax_income < 15000)
+								total_rate = 150 + 25 + (0.05 * tax_income );
+							else
+								 if (tax_income > 15000 && tax_income < 20000)
+									total_rate = 500 + 150 + 25 + (0.07 * tax_income );
+								else
+									 if (tax_income > 20000 && tax_income < 30000)
+										total_rate = 1050 + 500 + 150 + 25 + (0.15 * tax_income );
+									else
+										 if (tax_income > 30000 && tax_income < 50000)
+											total_rate = 1800 + 1050 + 500 + 150 + 25 +(0.24 * tax_income);
+										else
+											 if (tax_income  > 50000)
+												total_rate = 3800 + 1800 + 1050 + 500 + 150 + 25 + (0.26 * tax_income);
+											else
+												total_rate = 3800 + 1800 + 1050 + 500 + 150 + 25 + (0.26 * tax_income);
+			}
+		
+			cout<<"Total tax rate is : RM "<<total_rate<<endl;	
+
+			// Calculation for zakat
+			{	
+				if (tax_income > 20000 )
+					zakat = 0.10 * (tax_income );
+				else
+					zakat = 0.00 * (tax_income );
+				total_tax = total_rate - zakat ;	
+			}
+		
+			cout<<"The amount of zakat is that you need to pay is : RM "<<zakat <<endl;
+			cout<<"\nThe amount of total tax is : RM "<<total_tax <<endl;
+
+			// Calculate total people paid for zakat and tax
+			int payer = 0;
+
+			if (answer =='Y')
+			{
+				if (tax_income > 20000 )
+					payer++;
+					cout<<"NAME : "<<name<<" \nTHAT PAID FOR ZAKAT AND TAX."<<endl;	
+			}
+			else
+				cout<<"YOU CANNOT PAID FOR ZAKAT AND TAXES "<<endl;	
+		}
+		
+	}
+	display (payer,people,payer,total_tax);
+}
+		
+void menu ()
+{
+	system("cls");
+	system("color 3e");
+	cout<<"\n\n\n\n\t\t\t\tLET'S CALCULATE ZAKAT AND TAXES "<<endl;
+	char a = 180 , b = 220;
+	cout<<"\t\t\t\t";
+	for (int i=0;i<=10;i++)
+	cout<<a;
+	cout<<"\r";
+	cout<<"\t\t\t\t";
+	for (int i=0;i<=10;i++)
+	{
+		cout<<b;
+	for (int j=0;j<=1e8;j++); 
+ 	}
+	system("cls");
+}
+
+void guide()
+{
+	cout<<"\nDeductions For Personal Reliefs : "<<endl;
+	cout<<"|Deductions / Reliefs						| RM                                         |"<<endl;
+	cout<<"|Self								| 9000                                       |"<<endl;
+	cout<<"|Wife								| 5000 (only for one wife)                   |"<<endl;
+	cout<<"|Child";
+	cout<<"								| 1000 for each normal child under 18        |"<<endl;
+	cout<<"|								| 4000 for each child in university under 21 |"<<endl;
+	cout<<"|			                   			| 5000 each disable child                    |"<<endl;
+	cout<<"|EPF								| Maximum 6000                               |"<<endl;
+	cout<<"|Insurance premium for medical					| Maximum 6000                               |"<<endl;
+	cout<<"|Insurance premium for education				| Maximum 3000                               |"<<endl;
+	cout<<"|Medical expenses for parents					| Maximum 5000                               |"<<endl;
+	cout<<"|Lifestyle expenses (computer purchase / internet / books)	| Maximum 2000                               |"<<endl<<endl;
+}
+
+void Income_tax()
+{
+	cout<<"\nIncome Tax : "<<endl;
+	cout<<"|Taxable Income			|Tax Rate|"<<endl;
+	cout<<"|On the first RM 2,500		|   0%   |"<<endl;
+	cout<<"|On the next RM 2,500		|   1%   |"<<endl;
+	cout<<"|On the next RM 5,000		|   3%   |"<<endl;
+	cout<<"|On the next RM 10,000		|   5%   |"<<endl;
+	cout<<"|On the next RM 15,000		|   7%   |"<<endl;
+	cout<<"|On the next RM 20,000		|   15%  |"<<endl;
+	cout<<"|On the next RM 30,000		|   24%  |"<<endl;
+	cout<<"|Above RM 50,000		|   26%  |"<<endl<<endl;
+}
+
+void display (int& y,int& p,int& e,int&t)
+{
+	cout<<"The total maximum of people that have paid taxes and zakat : "<<y<<endl;
+	cout<<"The total minimum of people that have not paid taxes and zakat : "<<p<<endl;
+	cout<<"The total number of people that have paid taxes and zakat : "<<e<<endl;
+	cout<<"The total amount of taxes that will be collected : RM "<<t<<endl;
+}
